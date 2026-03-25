@@ -1,0 +1,48 @@
+plugins {
+    alias(libs.plugins.kotlinMultiplatform)
+    alias(libs.plugins.androidLibrary)
+    alias(libs.plugins.composeMultiplatform)
+    alias(libs.plugins.composeCompiler)
+}
+
+kotlin {
+    androidTarget()
+    jvm("desktop")
+    jvmToolchain(17)
+
+    sourceSets {
+        commonMain.dependencies {
+            
+implementation(project(":core:model"))
+implementation(project(":core:network"))
+implementation(project(":core:ui"))
+implementation(compose.runtime)
+implementation(compose.foundation)
+implementation(compose.material3)
+implementation(compose.ui)
+implementation(libs.kotlinx.coroutines.core)
+
+        }
+        androidMain.dependencies {
+            
+        }
+        desktopMain.dependencies {
+            implementation(compose.desktop.currentOs)
+        }
+    }
+}
+
+android {
+    namespace = "com.flower.inventory.feature.label"
+    compileSdk = 35
+    defaultConfig {
+        minSdk = 26
+    }
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+    buildFeatures {
+        compose = true
+    }
+}
