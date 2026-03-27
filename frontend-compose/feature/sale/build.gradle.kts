@@ -12,22 +12,21 @@ kotlin {
 
     sourceSets {
         commonMain.dependencies {
-            
-implementation(project(":core:model"))
-implementation(project(":core:network"))
-implementation(project(":core:ui"))
-implementation(compose.runtime)
-implementation(compose.foundation)
-implementation(compose.material3)
-implementation(compose.ui)
-implementation(libs.kotlinx.coroutines.core)
-
+            implementation(project(":core:model"))
+            implementation(project(":core:network"))
+            implementation(project(":core:ui"))
+            implementation(libs.compose.runtime)
+            implementation(libs.compose.foundation)
+            implementation(libs.compose.material3)
+            implementation(libs.compose.ui)
+            implementation(libs.kotlinx.coroutines.core)
         }
         androidMain.dependencies {
-            
         }
-        desktopMain.dependencies {
-            implementation(compose.desktop.currentOs)
+        val desktopMain by getting {
+            dependencies {
+                implementation(compose.desktop.currentOs)
+            }
         }
     }
 }

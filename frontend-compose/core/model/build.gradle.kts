@@ -16,8 +16,10 @@ kotlin {
         androidMain.dependencies {
             
         }
-        desktopMain.dependencies {
-            
+        val desktopMain by getting {
+            dependencies {
+
+            }
         }
     }
 }

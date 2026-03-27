@@ -1,7 +1,6 @@
 plugins {
     alias(libs.plugins.kotlinMultiplatform)
     alias(libs.plugins.androidLibrary)
-    
 }
 
 kotlin {
@@ -11,21 +10,21 @@ kotlin {
 
     sourceSets {
         commonMain.dependencies {
-            
-api(project(":core:model"))
-api(libs.ktor.client.core)
-api(libs.ktor.client.content.negotiation)
-api(libs.ktor.serialization.kotlinx.json)
-api(libs.ktor.client.logging)
-api(libs.kotlinx.serialization.json)
-api(libs.kotlinx.coroutines.core)
-
+            api(project(":core:model"))
+            api(libs.ktor.client.core)
+            api(libs.ktor.client.content.negotiation)
+            api(libs.ktor.serialization.kotlinx.json)
+            api(libs.ktor.client.logging)
+            api(libs.kotlinx.serialization.json)
+            api(libs.kotlinx.coroutines.core)
         }
         androidMain.dependencies {
             implementation(libs.ktor.client.okhttp)
         }
-        desktopMain.dependencies {
-            implementation(libs.ktor.client.cio)
+        val desktopMain by getting {
+            dependencies {
+                implementation(libs.ktor.client.cio)
+            }
         }
     }
 }

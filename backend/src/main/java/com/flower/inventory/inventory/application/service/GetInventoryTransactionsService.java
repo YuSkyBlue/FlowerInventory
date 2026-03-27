@@ -20,7 +20,7 @@ public class GetInventoryTransactionsService implements GetInventoryTransactions
 
     @Override
     public List<InventoryTransactionInfo> getByProductId(Long productId) {
-        return loadInventoryTransactionsPort.loadByProductId(productId)
+        return loadInventoryTransactionsPort.loadTransactionsByProductId(productId)
                 .stream()
                 .map(InventoryTransactionInfo::from)
                 .toList();

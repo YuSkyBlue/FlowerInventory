@@ -3,12 +3,13 @@ package com.flower.inventory.core.network
 import io.ktor.client.call.body
 import io.ktor.client.plugins.ClientRequestException
 import io.ktor.client.plugins.ServerResponseException
-import io.ktor.client.request.contentType
 import io.ktor.client.request.get
+import io.ktor.client.request.header
 import io.ktor.client.request.parameter
 import io.ktor.client.request.post
 import io.ktor.client.request.setBody
 import io.ktor.http.ContentType
+import io.ktor.http.HttpHeaders
 import kotlinx.serialization.json.Json
 
 class FlowerApiClient(
@@ -21,7 +22,8 @@ class FlowerApiClient(
         encodeDefaults = true
     }
 
-    private val client = createPlatformHttpClient(json)
+    @PublishedApi internal val client = createPlatformHttpClient(json)
+
     var baseUrl: String = initialBaseUrl
         private set
 
@@ -45,33 +47,32 @@ class FlowerApiClient(
         body: B,
     ): NetworkResult<T> = safeCall {
         client.post(url(path)) {
-            contentType(ContentType.Application.Json)
+            header(HttpHeaders.ContentType, ContentType.Application.Json.toString())
             setBody(body)
         }.body<T>()
     }
 
     suspend inline fun <reified B> postUnit(path: String, body: B): NetworkResult<Unit> = safeCall {
         client.post(url(path)) {
-            contentType(ContentType.Application.Json)
+            header(HttpHeaders.ContentType, ContentType.Application.Json.toString())
             setBody(body)
         }
-        Unit
     }
 
-    private fun url(path: String): String = "$baseUrl${path.ensureLeadingSlash()}"
+    @PublishedApi internal fun url(path: String): String = "$baseUrl${path.ensureLeadingSlash()}"
 
     private fun String.ensureLeadingSlash(): String = if (startsWith('/')) this else "/$this"
 
-    private suspend inline fun <reified T> safeCall(block: () -> T): NetworkResult<T> = try {
+    @PublishedApi internal suspend inline fun <reified T> safeCall(block: suspend () -> T): NetworkResult<T> = try {
         NetworkResult.Success(block())
     } catch (e: ClientRequestException) {
         NetworkResult.Failure(
-            message = e.message ?: "Client error",
+            message = e.message,
             statusCode = e.response.status.value,
         )
     } catch (e: ServerResponseException) {
         NetworkResult.Failure(
-            message = e.message ?: "Server error",
+            message = e.message,
             statusCode = e.response.status.value,
         )
     } catch (e: Throwable) {
