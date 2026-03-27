@@ -64,7 +64,7 @@ public class CreateSaleService implements CreateSaleUseCase {
         for (var itemCommand : command.items()) {
             Product product = loadProductPort.loadByBarcode(itemCommand.barcode())
                     .orElseThrow(() -> new NotFoundException("Product not found for barcode: " + itemCommand.barcode()));
-            Inventory before = loadInventoryPort.loadByProductId(product.getId())
+            Inventory before = loadInventoryPort.loadInventoryByProductId(product.getId())
                     .orElse(Inventory.initialize(product.getId()));
             Inventory after = saveInventoryPort.save(before.release(itemCommand.qty()));
             saveInventoryTransactionPort.save(

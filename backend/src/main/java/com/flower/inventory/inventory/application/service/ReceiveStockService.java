@@ -38,7 +38,7 @@ public class ReceiveStockService implements ReceiveStockUseCase {
     public InventoryInfo receive(ReceiveStockCommand command) {
         Product product = loadProductPort.loadById(command.productId())
                 .orElseThrow(() -> new NotFoundException("Product not found: " + command.productId()));
-        Inventory before = loadInventoryPort.loadByProductId(command.productId())
+        Inventory before = loadInventoryPort.loadInventoryByProductId(command.productId())
                 .orElse(Inventory.initialize(command.productId()));
         Inventory after = saveInventoryPort.save(before.receive(command.qty()));
         saveInventoryTransactionPort.save(

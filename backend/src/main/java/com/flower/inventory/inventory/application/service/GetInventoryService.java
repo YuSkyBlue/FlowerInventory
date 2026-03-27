@@ -26,7 +26,7 @@ public class GetInventoryService implements GetInventoryUseCase {
     public InventoryInfo get(Long productId) {
         Product product = loadProductPort.loadById(productId)
                 .orElseThrow(() -> new NotFoundException("Product not found: " + productId));
-        Inventory inventory = loadInventoryPort.loadByProductId(productId)
+        Inventory inventory = loadInventoryPort.loadInventoryByProductId(productId)
                 .orElse(Inventory.initialize(productId));
         return InventoryInfoMapper.toInfo(product, inventory);
     }

@@ -37,7 +37,7 @@ public class ReleaseStockService implements ReleaseStockUseCase {
     public InventoryInfo release(ReleaseStockCommand command) {
         Product product = loadProductPort.loadById(command.productId())
                 .orElseThrow(() -> new NotFoundException("Product not found: " + command.productId()));
-        Inventory before = loadInventoryPort.loadByProductId(command.productId())
+        Inventory before = loadInventoryPort.loadInventoryByProductId(command.productId())
                 .orElse(Inventory.initialize(command.productId()));
         Inventory after = saveInventoryPort.save(before.release(command.qty()));
         saveInventoryTransactionPort.save(
